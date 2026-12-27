@@ -30,10 +30,14 @@
     }
 
     header {
-      background: var(--dark-blue);
-      color: var(--white);
-      padding: 18px 20px;
-    }
+  background: var(--white);
+  color: var(--dark-blue);
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 14px rgba(18, 59, 115, 0.12);
+}
 
     .header-container {
       max-width: 1150px;
@@ -52,14 +56,25 @@
       text-decoration: none;
     }
 
-    .menu {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
+   .menu-toggle {
+  display: none;
+  background: var(--dark-blue);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
 
     .menu a {
       color: var(--white);
@@ -182,10 +197,46 @@
       margin-top: 30px;
     }
 
-    @media (max-width: 700px) {
-      .header-container {
-        flex-direction: column;
-      }
+  @media (max-width: 700px) {
+
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .menu a {
+    color: var(--dark-blue);
+  }
+
+  .intro h1 {
+    font-size: 29px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-photo img {
+    height: 180px;
+  }
+}
 
       .menu {
         justify-content: center;
@@ -211,21 +262,30 @@
 <body>
 
   <header>
-    <div class="header-container">
-      <a class="logo" href="../index.html">Tuin en Techniek Eyck</a>
+  <div class="header-container">
 
-      <nav>      
-    <ul class="menu">
-      <li><a href="../index.html#home">Home</a></li>
-      <li><a href="../index.html#diensten">Diensten</a></li>
-      <li><a href="portfolio">Portfolio</a></li>
-      <li><a href="../index.html#over">Over Tuin en Techniek Eyck</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
-  </ul>
+    <a class="logo" href="../index.html">
+      Tuin en Techniek Eyck
+    </a>
 
-      </nav>
-    </div>
-  </header>
+    <nav>
+
+      <button class="menu-toggle" aria-label="Menu openen">
+        ☰ Menu
+      </button>
+
+      <ul class="menu">
+        <li><a href="../index.html#home">Home</a></li>
+        <li><a href="../index.html#diensten">Diensten</a></li>
+        <li><a href="portfolio">Portfolio</a></li>
+        <li><a href="../index.html#over">Over Tuin en Techniek Eyck</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+
+    </nav>
+
+  </div>
+</header>
 
   <section class="intro">
     <h1>Ons werk in beeld</h1>
@@ -299,6 +359,15 @@
     <p>© Tuin en Techniek Eyck – Alle rechten voorbehouden</p>
   </footer>
 
+  <script>
+  const button = document.querySelector('.menu-toggle');
+  const menu = document.querySelector('.menu');
+
+  button.addEventListener('click', () => {
+    menu.classList.toggle('active');
+  });
+</script>
+  
 </body>
 </html>
 
